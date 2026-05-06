@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dua Putra Koe | Toko Sembako Modern</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --orange: #FF8C00; 
+            --hijau: #28a745;  
+            --hitam: #000000;
+            --putih: #ffffff;
+            --abu: #f4f4f4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+        body { background-color: var(--putih); color: var(--hitam); scroll-behavior: smooth; }
+
+        header {
+            background-color: var(--orange);
+            border-bottom: 5px solid var(--hitam);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 26px; color: var(--hitam); text-transform: uppercase; }
+        nav ul { list-style: none; display: flex; }
+        nav ul li { margin-left: 25px; position: relative; }
+        nav ul li a { text-decoration: none; color: var(--hitam); font-weight: 900; font-size: 14px; text-transform: uppercase; }
+
+        .dropdown { display: none; position: absolute; background-color: var(--hitam); min-width: 180px; top: 25px; border-radius: 4px; padding: 10px 0; }
+        .dropdown li a { color: var(--putih); padding: 10px 20px; display: block; }
+        nav ul li:hover .dropdown { display: block; }
+
+        .hero { background-color: var(--hitam); color: var(--putih); padding: 60px 5%; text-align: center; border-bottom: 8px solid var(--hijau); }
+        .hero h1 { font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 40px; color: var(--orange); text-transform: uppercase; }
+
+        .catalog-container { padding: 50px 5%; background-color: var(--abu); }
+        .grid-products { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+
+        .product-card { background: var(--putih); border: 3px solid var(--hitam); border-radius: 12px; overflow: hidden; transition: 0.3s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 8px 8px 0px var(--orange); }
+
+        .product-image { width: 100%; height: 200px; overflow: hidden; border-bottom: 3px solid var(--hitam); }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; }
+
+        .product-info { padding: 15px; text-align: center; }
+        .product-info h3 { font-weight: 900; font-size: 18px; margin-bottom: 8px; height: 45px; overflow: hidden; }
+        
+        .price-tag { background-color: var(--hitam); color: var(--orange); display: inline-block; padding: 4px 12px; font-weight: 900; border-radius: 4px; margin-bottom: 12px; }
+
+        .btn-order { display: block; background-color: var(--hijau); color: var(--putih); text-decoration: none; font-weight: 900; padding: 10px; border-radius: 6px; text-transform: uppercase; font-size: 14px; }
+        .btn-order:hover { background-color: var(--hitam); color: var(--orange); }
+
+        footer { background-color: var(--hitam); color: var(--putih); text-align: center; padding: 30px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">DUA PUTRA KOE</div>
+        <nav>
+            <ul>
+                <li><a href="#">Beranda</a></li>
+                <li>
+                    <a href="#katalog">Katalog <i class="fa fa-caret-down"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Bahan Pokok</a></li>
+                        <li><a href="#">Bumbu & Instan</a></li>
+                        <li><a href="#">Sabun & Kebersihan</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>BELANJA PUAS, HARGA PAS!</h1>
+        <p>Sembako Lengkap & Segar Setiap Hari</p>
+    </section>
+
+    <div class="catalog-container" id="katalog">
+        <div class="grid-products">
+            
+            <!-- Generate 20 Items -->
+            <script>
+                const products = [
+                    { name: "Beras Premium 5kg", price: "75.000", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400" },
+                    { name: "Minyak Goreng 2L", price: "34.000", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400" },
+                    { name: "Telur Ayam 1kg", price: "28.000", img: "https://images.unsplash.com/photo-1506477331477-33d6d8b3dc85?w=400" },
+                    { name: "Gula Pasir 1kg", price: "16.500", img: "https://images.unsplash.com/photo-1581007871115-f14bc016e0a4?w=400" },
+                    { name: "Mie Instan (5 bks)", price: "15.000", img: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400" },
+                    { name: "Susu Kental Manis", price: "12.000", img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400" },
+                    { name: "Kopi Bubuk 165gr", price: "14.000", img: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400" },
+                    { name: "Teh Celup (Isi 25)", price: "7.000", img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=400" },
+                    { name: "Tepung Terigu 1kg", price: "13.000", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400" },
+                    { name: "Garam Dapur 500gr", price: "5.000", img: "https://images.unsplash.com/photo-1626197031507-c17099753214?w=400" },
+                    { name: "Kecap Manis 520ml", price: "20.000", img: "https://images.unsplash.com/photo-1585325701166-381691df5fca?w=400" },
+                    { name: "Saus Sambal Botol", price: "15.000", img: "https://images.unsplash.com/photo-1600271886311-ad8d374cb2b9?w=400" },
+                    { name: "Sabun Cuci Piring", price: "10.000", img: "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=400" },
+                    { name: "Deterjen Bubuk 800gr", price: "18.000", img: "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=400" },
+                    { name: "Sabun Mandi Cair", price: "22.000", img: "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?w=400" },
+                    { name: "Pasta Gigi Besar", price: "14.500", img: "https://images.unsplash.com/photo-1559591937-e62059345090?w=400" },
+                    { name: "Sarden Kaleng", price: "11.000", img: "https://images.unsplash.com/photo-1604494149170-169992383842?w=400" },
+                    { name: "Margarin 200gr", price: "8.500", img: "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=400" },
+                    { name: "Minyak Telon 60ml", price: "25.000", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400" },
+                    { name: "Tisu Wajah 250 sheet", price: "12.000", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" }
+                ];
+
+                document.write(products.map(p => `
+                    <div class="product-card">
+                        <div class="product-image"><img src="${p.img}" alt="${p.name}"></div>
+                        <div class="product-info">
+                            <h3>${p.name}</h3>
+                            <div class="price-tag">Rp ${p.price}</div>
+                            <a href="https://wa.me/628123456789?text=Halo%20Admin,%20saya%20mau%20pesan%20${p.name}" class="btn-order">
+                                <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                            </a>
+                        </div>
+                    </div>
+                `).join(''));
+            </script>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="logo" style="color: var(--orange);">DUA PUTRA KOE</div>
+        <p>&copy; 2026 Dua Putra Koe - Terpercaya & Murah</p>
+    </footer>
+
+</body>
+</html>
